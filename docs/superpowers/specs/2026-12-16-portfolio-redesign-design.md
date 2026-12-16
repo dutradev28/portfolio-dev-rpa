@@ -74,7 +74,7 @@ Deploy do Worker: manual pelo Luis (`wrangler login`, `wrangler secret put GEMIN
 
 ## Entradas do Luis
 - Prints do GoldFlow: tirar da postagem do Luis sobre o GoldFlow no LinkedIn (imagens dele mesmo), baixadas pelo Chrome logado na implementação. Escolher 3–4 telas (PDV, emissão de nota, um painel). Se não der para baixar, o Luis envia os arquivos.
-- Data correta do RAG de PER/DCOMP e do GoldFlow (set/2025 ou set/2026). Até a confirmação, usar a do currículo atual.
+- Datas confirmadas pelo Luis: RAG de PER/DCOMP e GoldFlow começaram em set/2026.
 - PDF do currículo: usar `Curriculo_Luis_Carlos_Dutra_Junior_IA_2026-11.pdf` atual (copiado do `vagas-bot`). Gerar PDF novo está fora deste escopo.
 
 ## Verificação
