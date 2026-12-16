@@ -1,6 +1,6 @@
 import { renderAnswer } from "./chat-render.js";
 
-const WORKER_URL = "https://portfolio-chat.REPLACE_SUBDOMAIN.workers.dev/chat"; // trocado no deploy do Worker
+const WORKER_URL = "https://portfolio-chat.luiscarlosdutrajunior23.workers.dev/chat"; // trocado no deploy do Worker
 const FALLBACK = "O chat está indisponível agora — tudo está nesta página e no meu LinkedIn.";
 
 const form = document.getElementById("chat-form");

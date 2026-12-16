@@ -126,7 +126,6 @@ test("callGemini monta a requisição corretamente", async () => {
   const b = JSON.parse(seen.init.body);
   assert.match(b.systemInstruction.parts[0].text, /CURRÍCULO/);
   assert.equal(b.contents[0].parts[0].text, "pergunta");
-  assert.equal(b.generationConfig.thinkingConfig.thinkingBudget, 0);
 });
 
 test("callGemini concatena partes, ignorando parte sem texto", async () => {
