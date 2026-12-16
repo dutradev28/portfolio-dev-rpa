@@ -8,10 +8,10 @@ Site estático (HTML/CSS/JS) publicado no GitHub Pages: https://dutradev28.githu
 ## Rodar local
 ```bash
 python -m http.server 8000        # site em http://localhost:8000
-cd worker && npx wrangler dev      # Worker em http://localhost:8787 (precisa de worker/.dev.vars)
-node --test tests/ worker/         # testes
+cd worker && npx wrangler@4.50.0 dev      # Worker em http://localhost:8787 (precisa de worker/.dev.vars)
+node --test "tests/*.test.mjs" "worker/*.test.mjs"   # testes
 ```
 
 ## Deploy
 - Site: push na `main` → GitHub Actions publica.
-- Worker: `cd worker && npx wrangler secret put GEMINI_API_KEY && npx wrangler deploy`.
+- Worker: `cd worker && npx wrangler@4.50.0 secret put GEMINI_API_KEY && npx wrangler@4.50.0 deploy`.
