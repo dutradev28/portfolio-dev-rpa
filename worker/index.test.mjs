@@ -22,6 +22,12 @@ test("buildSystemPrompt inclui todas as seções com id e as regras", () => {
   assert.match(p, /não consta no currículo/);
 });
 
+test("sanitizeCitations separa citações agrupadas e remove colchetes que não são citação", () => {
+  const ids = collectIds(cv);
+  assert.equal(sanitizeCitations("Faz RPA [perfil, case-ecac, nada].", ids), "Faz RPA [perfil] [case-ecac].");
+  assert.equal(sanitizeCitations("Go [curriculum não menciona].", ids), "Go.");
+});
+
 test("sanitizeCitations mantém ids válidos e remove inventados", () => {
   const ids = collectIds(cv);
   const out = sanitizeCitations("Faz RPA [case-ecac] e voa [inventado].", ids);
