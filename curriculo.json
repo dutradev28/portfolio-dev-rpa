@@ -5,7 +5,7 @@
     {
       "id": "perfil",
       "titulo": "Perfil",
-      "texto": "Desenvolvedor Python de Curitiba (PR), remoto ou híbrido. Constrói automações, RPAs e sistemas backend para o domínio fiscal e contábil, do requisito ao deploy e sustentação, e leva IA generativa para produção em domínio regulado. Tem 8 anos de vivência em escritórios de contabilidade, o que permite transformar regra fiscal em sistema. Foi gerente de desenvolvimento de uma equipe de 8 pessoas. Fundador do GoldFlow, um SaaS fiscal."
+      "texto": "Desenvolvedor Python de Curitiba (PR), remoto ou híbrido. Constrói automações, RPAs e sistemas backend para o domínio fiscal e contábil, do requisito ao deploy e sustentação, e leva IA generativa para produção em domínio regulado. Tem anos de vivência em escritório contábil, o que permite transformar regra fiscal em sistema. Foi gerente de desenvolvimento de uma equipe de 8 pessoas. Fundador do GoldFlow, um SaaS fiscal."
     },
     {
       "id": "numeros",
@@ -65,7 +65,7 @@
     {
       "id": "exp-astracon",
       "titulo": "Astracon Contabilidade — Assistente Fiscal, como MEI (2014–2018)",
-      "texto": "Rotinas fiscais e contábeis em escritório de contabilidade, prestando serviço como MEI. Início da vivência de 8 anos no domínio contábil e fiscal."
+      "texto": "Rotinas fiscais e contábeis em escritório de contabilidade, prestando serviço como MEI. Início da vivência no domínio contábil e fiscal."
     },
     {
       "id": "skill-rpa",
