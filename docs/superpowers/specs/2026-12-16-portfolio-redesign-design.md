@@ -26,7 +26,7 @@ Sucesso = recrutador entende em 10 s quem ele é e vê prova concreta (números,
    - `case-receitanet`: ReceitaNet BX, de RPA visual (PyAutoGUI/OpenCV/Tesseract) a protocolo binário com mTLS e CMS/PKCS7; API de SPED. Diagrama antes/depois.
    - `case-ia`: RAG de PER/DCOMP (Pydantic AI, SQL read-only, Qdrant híbrido, citação de documento/página, parser determinístico + Gemini de reserva) + solver multimodal de hCaptcha. Diagrama do agente.
    - `case-goldflow`: GoldFlow (FastAPI, Postgres, Celery, Nuxt 4; NF-e/NFC-e/NFS-e, IBS/CBS; 3.300+ testes) com prints reais + RPAs NFS-e MEI e DAS da OpenCON.
-4. **Linha do tempo** — Jesus Assessoria Contábil (2018–2022) → Tahto Operações de TI (2023) → Tahto Analista I (2024) → OpenCON Dev Python (2024) → OpenCON Gerente, equipe de 8 (2025) → Tributo Justo Dev Python Pleno (2025–atual) → GoldFlow (fundador). 1–2 linhas cada.
+4. **Linha do tempo** — Astracon Contabilidade, fiscal como MEI (2014–2018) → Jesus Assessoria Contábil (2018–2022) → Tahto Operações de TI (2023) → Tahto Analista I (2024) → OpenCON Dev Python (2024) → OpenCON Gerente, equipe de 8 (2025) → Tributo Justo Dev Python Pleno (2025–atual) → GoldFlow (fundador). 1–2 linhas cada.
 5. **Competências** — grupos: Automação/RPA · Backend e sistemas · IA aplicada · Domínio fiscal. Texto/tags, sem parede de logos.
 6. **Pergunte sobre mim** — chat (seção 2).
 7. **Contato** — e-mail, LinkedIn `linkedin.com/in/luis-carlos-dutra-junior-58a1a51b6`, GitHub `dutradev28`, telefone/WhatsApp.
