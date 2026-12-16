@@ -1,11 +1,11 @@
 {
   "nome": "Luis Carlos Dutra Junior",
-  "titulo": "Desenvolvedor Python · Automação, RPA e Sistemas · IA aplicada",
+  "titulo": "Desenvolvedor Python · Sistemas escaláveis, Automação e RPA · IA aplicada",
   "secoes": [
     {
       "id": "perfil",
       "titulo": "Perfil",
-      "texto": "Desenvolvedor Python de Curitiba (PR), remoto ou híbrido. Constrói automações, RPAs e sistemas backend para o domínio fiscal e contábil, do requisito ao deploy e sustentação, e leva IA generativa para produção em domínio regulado. Tem anos de vivência em escritório contábil, o que permite transformar regra fiscal em sistema. Foi gerente de desenvolvimento de uma equipe de 8 pessoas. Fundador do GoldFlow, um SaaS fiscal."
+      "texto": "Desenvolvedor Python de Curitiba (PR), remoto ou híbrido. Projeta sistemas backend escaláveis e automatiza processos de ponta a ponta, do requisito ao deploy e sustentação: RPAs em portais com certificado digital e captcha, integrações com APIs e protocolos, filas e workers distribuídos, observabilidade e IA generativa em produção. Já automatizou rotinas de operações de TI, coleta e tratamento de dados com mainframe e Oracle, documentos no OneDrive via Microsoft Graph, atendimento e campanhas de WhatsApp, e órgãos públicos como Receita Federal e eSocial. O domínio fiscal e contábil, onde tem anos de vivência em escritório, é onde mais aplicou isso, mas a mesma engenharia serve a qualquer processo repetitivo. Foi gerente de desenvolvimento de uma equipe de 8 pessoas. Fundador do GoldFlow, um SaaS fiscal."
     },
     {
       "id": "numeros",
