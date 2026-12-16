@@ -14,18 +14,18 @@
     },
     {
       "id": "case-ecac",
-      "titulo": "RPA do e-CAC e processamento em escala",
-      "texto": "Na Tributo Justo, desenvolveu a RPA do e-CAC (v1 e v2): login por certificado digital com troca de perfil por CNPJ; coleta de e-Processos, Caixa Postal, PER/DCOMP, despachos decisórios e situação fiscal; OCR, cache, idempotência e retry. Sustenta automações fiscais que processam ~3 mil CNPJs e até 300 mil arquivos por dia com Celery, Redis e RabbitMQ, filas separadas por prioridade (varredura em lote x pedidos em tempo real) e workers em VMs escaláveis. Criou acompanhamento de jobs em tempo real com Server-Sent Events e upload em streaming para S3 multipart."
+      "titulo": "Integra Contador e RPA do e-CAC",
+      "texto": "Na Tributo Justo, construiu as duas frentes de coleta da Receita Federal para a carteira de clientes. 1) Integração com a API Integra Contador do SERPRO (FastAPI, Celery, DDD): autenticação OAuth com o certificado do escritório e procuração de terceiros; módulos de Caixa Postal, Procurações, PagtoWeb, DCTFWeb, e-Processo e SITFIS; disparo de uma tarefa por empresa em filas Redis separadas por módulo, com workers que escalam de 4 a 10; mensagens da Caixa Postal classificadas por setor, detectando despacho decisório, análise preliminar, termo de intimação e intimações de e-Processo, que viram cards no Odoo Helpdesk sem duplicar; timeout do SERPRO tratado como estado indeterminado, com retry só em serviços idempotentes e alerta no Grafana quando as tentativas acabam. 2) RPA do e-CAC (v1 e v2) para o que a API não entrega: PDFs de despacho decisório, análise preliminar e termo de intimação, PER/DCOMP, compensação de ofício e situação fiscal. Na v2, um roteador manda cada CNPJ para a fila do seu certificado e cada worker mantém a sessão viva entre tarefas (patchright com Chrome, hCaptcha resolvido com Gemini); a compensação de ofício reaproveita a própria sessão logada para chamar os serviços REST internos do portal, sem raspar tela. OCR com pdfplumber e Tesseract, resultados no S3, no portal e nos cards do Odoo. Quando a RPA é bloqueada, o usuário envia o PDF e o mesmo parser processa. Observabilidade com Grafana, Prometheus, Loki e Alloy, deploy por GitHub Actions. O conjunto de automações fiscais processa cerca de 3 mil CNPJs e até 300 mil arquivos por dia."
     },
     {
       "id": "case-receitanet",
       "titulo": "ReceitaNet BX: de RPA visual a protocolo",
-      "texto": "Primeiro construiu uma RPA desktop para o ReceitaNet BX com visão computacional (PyAutoGUI, OpenCV, Tesseract). Depois reimplementou em Python o protocolo binário do ReceitaNet BX, com TLS mútuo e assinatura CMS/PKCS7 (SHA-256), dispensando o aplicativo Java oficial e colocando em produção uma API de download de SPED (ECD, ECF, EFD Contribuições, EFD ICMS/IPI)."
+      "texto": "Primeiro construiu uma RPA desktop para o ReceitaNet BX com visão computacional (PyAutoGUI, OpenCV, Tesseract) operando o aplicativo Java. Depois reimplementou em Python o protocolo binário do ReceitaNet BX, com TLS mútuo, assinatura CMS/PKCS7 (SHA-256) e retomada de download por offset, dispensando o aplicativo oficial e colocando em produção uma API de download de SPED (ECD, ECF, EFD Contribuições, EFD ICMS/IPI). Filas separadas por perfil de carga: pedido avulso de baixa latência, sincronização em lote em VMs dedicadas e uma fila para arquivos grandes demais para o disco da VM; acompanhamento em tempo real com Server-Sent Events via Redis; retry com backoff exponencial; um ZIP por tipo de SPED no S3. Depois criou a assinatura remota: um agente no Windows do cliente (CertBridge, Tauri 2, .NET e Vue) conecta por WebSocket seguro a um hub na API, assina o PKCS#7 e abre o túnel mTLS com a chave não exportável do cliente, que nunca sai da máquina dele."
     },
     {
       "id": "case-ia",
       "titulo": "IA em produção: RAG de PER/DCOMP e solver multimodal",
-      "texto": "RAG de PER/DCOMP (Tributo Justo, set/2026–atual): transforma os PDFs de PER/DCOMP da carteira em dados validados e permite consultá-los em linguagem natural. Um agente (Pydantic AI) cruza SQL somente leitura (totais, listas, períodos) com busca híbrida no Qdrant (embeddings Gemini + BM25) e cita o PER/DCOMP e a página de cada informação. Extração com parser determinístico e validação em código (dígito do CNPJ, soma dos débitos, composição do crédito), com o Gemini só como reserva; respostas passam por conferência das fontes e dados de contribuinte são mascarados nos logs. Stack: FastAPI, Celery, Redis, MySQL, Qdrant, Gemini, Pydantic AI, S3, GitHub Actions. Solver multimodal de hCaptcha (set/2025–fev/2026): resolução autônoma de desafios visuais com Gemini multimodal e hcaptcha-challenger, mantendo contínuos os logins automatizados com certificado digital no e-CAC."
+      "texto": "RAG de PER/DCOMP (Tributo Justo, set/2026–atual): transforma os PDFs de PER/DCOMP da carteira em dados validados e permite consultá-los em linguagem natural. A extração usa parser determinístico e validação em código (dígito do CNPJ, soma dos débitos, composição do crédito), com o Gemini só como reserva, processado em ciclos pela Batch API. O chat é um grafo multiagente (pydantic-graph): guarda de entrada, classificador, especialistas em PER/DCOMP, legislação fiscal e créditos de INSS, e conferência de fontes, em que cada valor, CNPJ e número precisa vir do SQL ou de um trecho recuperado. Combina SQL somente leitura (usuário só com views e guarda no código) com busca híbrida no Qdrant (embeddings Gemini + BM25) e cita o PER/DCOMP e a página. Uma base de legislação é alimentada por robôs que leem o Diário Oficial da União. Dados de contribuinte são mascarados nos logs; regras de camada verificadas no CI. Stack: FastAPI, Celery, Redis, MySQL, Qdrant, Gemini, Pydantic AI, S3, GitHub Actions. Solver de hCaptcha (set/2025–atual): mantém e evolui um fork do hcaptcha-challenger com Gemini multimodal, usado em produção pelos robôs do e-CAC, do eSocial e da consulta ao Simples Nacional."
     },
     {
       "id": "case-goldflow",
@@ -33,9 +33,14 @@
       "texto": "GoldFlow (fundador e desenvolvedor, set/2026–atual, piloto com um escritório contábil): SaaS fiscal para pequenas empresas e contadores com emissão de NF-e, NFC-e (PDV) e NFS-e, notas recebidas, estoque com custo médio, IBS/CBS e integração com a Hotmart. FastAPI, PostgreSQL (SQLAlchemy async), Celery, Redis, Nuxt 4, Vue 3 e TypeScript; mais de 3.300 testes automatizados e CI/CD com GitHub Actions."
     },
     {
+      "id": "case-validasped",
+      "titulo": "ValidaSPED: validador de ECF com paridade ao PVA",
+      "texto": "Na Tributo Justo (nov/2026–atual), escreveu em Python um validador da ECF com paridade comprovada ao PVA 12.2.8 da Receita: centenas de regras dos blocos 0, J a Y, W e X, verificadas contra um corpus de arquivos reais em testes automatizados. Além de validar, gera o arquivo final, a assinatura e o JSON de transmissão. A mesma base está sendo estendida para a EFD Contribuições, com paridade ao PVA 6.2.0."
+    },
+    {
       "id": "exp-tributo-justo",
       "titulo": "Tributo Justo — Desenvolvedor Python Pleno (set/2025–atual)",
-      "texto": "Automações fiscais em escala, RPA do e-CAC, protocolo do ReceitaNet BX, RAG de PER/DCOMP e solver multimodal. Também dá sustentação ao portal da empresa em C#/.NET (DDD, CQRS), ao qual integra as automações; CI/CD com GitHub Actions, Docker e Terraform."
+      "texto": "Integração com a API Integra Contador do SERPRO, RPA do e-CAC, protocolo do ReceitaNet BX com assinatura remota, pipeline de XML do eSocial, validador da ECF com paridade ao PVA, RAG de PER/DCOMP e observabilidade das automações com Grafana, Prometheus e Loki. Também desenvolve no portal da empresa em C#/.NET (DDD, CQRS) e Vue, onde integra as automações; CI/CD com GitHub Actions, Docker e Terraform."
     },
     {
       "id": "exp-opencon-gerente",
@@ -70,22 +75,22 @@
     {
       "id": "skill-rpa",
       "titulo": "Automação e RPA",
-      "texto": "Playwright, Selenium, PyAutoGUI, OCR (Tesseract, OpenCV), pdfplumber, XML fiscal, certificado digital A1/A3, TLS mútuo, assinatura CMS/PKCS7."
+      "texto": "Playwright, patchright, Selenium, PyAutoGUI, OCR (Tesseract, OpenCV), pdfplumber, XML fiscal, certificado digital A1/A3, TLS mútuo, assinatura CMS/PKCS7, sessões persistentes por certificado."
     },
     {
       "id": "skill-backend",
       "titulo": "Backend e sistemas",
-      "texto": "Python, FastAPI, APIs REST, SQLAlchemy, Alembic, PostgreSQL, MySQL, MongoDB, C#/.NET (DDD, CQRS, Clean Architecture), Celery, Redis, RabbitMQ, filas por prioridade, retry com backoff, idempotência, Server-Sent Events, Docker, GitHub Actions, AWS S3, Terraform, Linux, Grafana, Vue.js, Nuxt, TypeScript."
+      "texto": "Python, FastAPI, APIs REST, SQLAlchemy, Alembic, PostgreSQL, MySQL, MongoDB, C#/.NET (DDD, CQRS, Clean Architecture), Celery, Redis, RabbitMQ, filas por prioridade, retry com backoff, idempotência, Server-Sent Events, WebSocket, Docker, GitHub Actions, AWS S3, Terraform, Linux, Grafana, Prometheus, Loki, Vue.js, Nuxt, TypeScript."
     },
     {
       "id": "skill-ia",
       "titulo": "IA aplicada",
-      "texto": "LLMs (Google Gemini, multimodal e embeddings), RAG, busca híbrida no Qdrant (denso + BM25), agentes com Pydantic AI e tool calling (SQL somente leitura), MCP, extração estruturada de documentos com validação, Batch API."
+      "texto": "LLMs (Google Gemini, multimodal e embeddings), RAG, busca híbrida no Qdrant (denso + BM25), agentes e grafos multiagente com Pydantic AI, tool calling (SQL somente leitura), guardrails e conferência de fontes, MCP, extração estruturada de documentos com validação, Batch API."
     },
     {
       "id": "skill-fiscal",
       "titulo": "Domínio fiscal",
-      "texto": "NF-e, NFC-e, NFS-e, SPED (ECD, ECF, EFD Contribuições, EFD ICMS/IPI), DAS/Simples Nacional, e-CAC, PER/DCOMP, reforma tributária (IBS/CBS)."
+      "texto": "NF-e, NFC-e, NFS-e, SPED (ECD, ECF, EFD Contribuições, EFD ICMS/IPI) e validação no PVA, eSocial, DAS/Simples Nacional, e-CAC, Integra Contador (SERPRO), PER/DCOMP, DCTFWeb, reforma tributária (IBS/CBS)."
     },
     {
       "id": "formacao",
