@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { collectIds, buildSystemPrompt, sanitizeCitations, handle, callGemini } from "./index.js";
+import { collectIds, buildSystemPrompt, buildVagaPrompt, sanitizeCitations, handle, callGemini } from "./index.js";
 
 const cv = {
   nome: "Fulano",
@@ -83,12 +83,6 @@ test("limite global estourado → 429", async () => {
   assert.equal(r.status, 429);
 });
 
-test("Content-Length > 4096 → 413", async () => {
-  const q = req({ message: "oi" });
-  q.headers.set("Content-Length", "5000");
-  assert.equal((await handle(q, env(), fakeModel)).status, 413);
-});
-
 test("preflight tem Max-Age", async () => {
   const r = await handle(req(null, ORIGIN, "OPTIONS"), env(), fakeModel);
   assert.equal(r.headers.get("Access-Control-Max-Age"), "86400");
@@ -107,6 +101,40 @@ test("JSON inválido → 400", async () => {
 test("sem Origin → 403", async () => {
   const q = new Request("https://w.dev/chat", { method: "POST", body: "{}" });
   assert.equal((await handle(q, env(), fakeModel)).status, 403);
+});
+
+test("buildVagaPrompt pede comparação com a vaga e citações", () => {
+  const p = buildVagaPrompt(cv);
+  assert.match(p, /\[case-ecac\] RPA e-CAC/);
+  assert.match(p, /vaga/i);
+  assert.match(p, /não atende|lacunas/i);
+});
+
+test("vaga válida → 200 e o modelo recebe o modo vaga", async () => {
+  let seen;
+  const model = async (text, _env, mode) => { seen = { text, mode }; return "Atende Python [case-ecac] [x]."; };
+  const r = await handle(req({ vaga: "Dev Python com RPA" }), env(), model);
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { answer: "Atende Python [case-ecac]." });
+  assert.deepEqual(seen, { text: "Dev Python com RPA", mode: "vaga" });
+});
+
+test("pergunta comum usa o modo chat", async () => {
+  let mode;
+  await handle(req({ message: "oi" }), env(), async (_t, _e, m) => { mode = m; return "ok"; });
+  assert.equal(mode, "chat");
+});
+
+test("vaga vazia ou > 4000 caracteres → 400", async () => {
+  assert.equal((await handle(req({ vaga: " " }), env(), fakeModel)).status, 400);
+  assert.equal((await handle(req({ vaga: "a".repeat(4001) }), env(), fakeModel)).status, 400);
+  assert.equal((await handle(req({ vaga: "a".repeat(4000) }), env(), fakeModel)).status, 200);
+});
+
+test("Content-Length > 16384 → 413; vaga de 4000 caracteres cabe", async () => {
+  const q = req({ vaga: "oi" });
+  q.headers.set("Content-Length", "17000");
+  assert.equal((await handle(q, env(), fakeModel)).status, 413);
 });
 
 const genv = { GEMINI_MODEL: "m", GEMINI_API_KEY: "x" };
