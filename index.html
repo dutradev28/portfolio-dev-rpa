@@ -1,504 +1,425 @@
 <!doctype html>
-<html lang="pt-BR" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<html lang="pt-BR" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luis Carlos Dutra Junior — Desenvolvedor Python · Automação, RPA e Sistemas · IA aplicada</title>
-<meta name="description" content="Portfólio com quatro casos reais: RPA do e-CAC, protocolo do ReceitaNet BX, RAG de PER/DCOMP e o SaaS fiscal GoldFlow, sobre anos de vivência em escritório contábil.">
+<title>Luis Carlos Dutra Junior — Desenvolvedor Python · Sistemas escaláveis, Automação e RPA · IA aplicada</title>
+<meta name="description" content="Desenvolvedor Python de Curitiba (PR): sistemas backend escaláveis, automação de processos de ponta a ponta e IA generativa em produção. Cinco casos reais, do RPA do e-CAC ao SaaS GoldFlow.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Luis Carlos Dutra Junior — Desenvolvedor Python, automação fiscal e IA aplicada">
-<meta property="og:description" content="Automações, RPAs e sistemas para o domínio fiscal, do robô ao agente de IA.">
-<meta property="og:image" content="assets/share.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Luis Carlos Dutra Junior — Desenvolvedor Python">
+<meta property="og:description" content="Sistemas backend escaláveis, automação de processos de ponta a ponta e IA generativa em produção, do requisito ao deploy.">
+<meta property="og:image" content="https://dutradev28.github.io/portfolio-dev-rpa/assets/share.jpg">
+<link rel="canonical" href="https://dutradev28.github.io/portfolio-dev-rpa/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
-<!-- <link rel="canonical" href="https://dutradev28.github.io/portfolio-dev-rpa/"> -->
+<meta name="theme-color" content="#07080c">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  --font-display: "Funnel Display", system-ui, sans-serif;
-  --font-text: "Funnel Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --ly-scale: 0.98;
-}
-</style>
-<!-- the light grade, chosen once on load from the visitor's system setting: the dealt second palette
-     (white-link-blue), its inverse band the dark palette -->
-<style>
-@media (prefers-color-scheme: light) {
-  :root {
-    --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #5c5f66;
-    --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
-    --p-inv-bg: #0a0d14; --p-inv-surface: #131824; --p-inv-ink: #e9edf3; --p-inv-muted: #8f98a8;
-    --p-inv-accent: #5ab9fc; --p-inv-accent-ink: #0a0d14; --p-inv-action: #5ab9fc; --p-inv-action-ink: #0a0d14;
-  }
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<link rel="modulepreload" href="assets/moments/iris-opens/moment.js">
-<!-- page CSS: only what sits inside a visual (the hero window, the diagrams, the case lists, the tags, the chat) -->
-<style>
-  /* the hero window: GoldFlow's own screen */
-  .gf-win { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 24px 60px -24px rgb(0 0 0 / .45); }
-  .gf-win__bar { display: flex; align-items: center; gap: var(--s-3); height: 36px; padding: 0 var(--s-4); font: 500 13px/1 var(--font-text); color: var(--muted); border-bottom: 1px solid var(--line); }
-  .gf-win__dots { display: flex; gap: 6px; } .gf-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-  .gf-win img { width: 100%; height: auto; }
-  .hero__name { font: 500 var(--t-lead)/1.4 var(--font-text); color: var(--ink); margin: 0; }
-  .hero__role { font: 400 var(--t-lead)/1.4 var(--font-text); color: var(--ink); }
-  .hero--centred .hero__lead { color: var(--ink); }
-  .hero__links { display: flex; justify-content: center; }
-  /* the case lists: four fixed parts */
-  .case { display: grid; gap: var(--s-3); margin: 0; align-content: start; }
-  .case dt { font: 500 var(--t-label)/1.4 var(--font-mono); color: var(--accent); }
-  .case dd { margin: 4px 0 0; max-width: 52ch; }
-  .case__ctx { color: var(--muted); }
-  .case__ask { margin: 0; }
-  .case__ask .link { font: 500 16px/1.4 var(--font-text); color: var(--ink); background: none; border: 0; padding: 12px 0; min-height: 44px; cursor: pointer; }
-  .case--cols { align-content: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); }
-  /* the diagrams: drawn in the page's tokens, still */
-  .dia { padding: var(--s-6); }
-  .dia > svg { position: absolute; inset: var(--s-6); width: calc(100% - 2 * var(--s-6)); height: calc(100% - 2 * var(--s-6)); max-width: none; overflow: visible; }
-  @media (max-width: 1023px) { .dia { flex: none !important; height: auto !important; min-height: 0 !important; } .dia > svg { position: static; width: 100%; max-width: 400px; height: auto; } }
-  .dia .n rect { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.2; }
-  .dia .n--acc rect { stroke: var(--accent); stroke-width: 1.6; }
-  .dia .n--off rect { stroke-dasharray: 4 4; fill: none; }
-  .dia .grp { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 5; }
-  .dia text { font-family: var(--font-mono); text-anchor: middle; }
-  .dia .t1 { font-size: 15px; fill: var(--ink); }
-  .dia .t2 { font-size: 13px; fill: var(--muted); }
-  .dia .tl { text-anchor: start; }
-  .dia .e { fill: none; stroke: var(--muted); stroke-width: 1.4; marker-end: url(#arw); }
-  .dia .e--acc { stroke: var(--accent); }
-  /* GoldFlow screens */
-  .shot { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-  .shot { aspect-ratio: 1680 / 970; }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  @media (min-width: 1024px) { .shot.frame--fill { aspect-ratio: auto; } .shot--fill { aspect-ratio: auto; height: 100%; } }
-  @media (min-width: 1024px) and (max-width: 1279px) { #case-goldflow .split-col { grid-column: 1 / span 6; } #case-goldflow .shot.frame--fill { grid-column: 7 / span 6; } }
-  @media (max-width: 639px) { #case-goldflow > .wrap { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-8); } }
-  #carreira .rows > li > p { max-width: 90ch; }
-  #carreira .rows { align-self: stretch !important; flex: 1 1 auto; display: grid; align-content: space-between; margin: 0; }
-  /* career rail */
-  .rail-frame { padding: var(--s-6); }
-  .rail { width: 100%; height: auto; overflow: visible; }
-  .rail text { font-family: var(--font-mono); text-anchor: middle; }
-  .rail .t1 { font-size: 15px; font-weight: 500; fill: var(--ink); } .rail .t2 { font-size: 13px; fill: var(--muted); }
-  .rail .tl { text-anchor: start; } .rail .tr { text-anchor: end; }
-  .rail .ln { stroke: var(--line-strong); stroke-width: 2; fill: none; }
-  .rail .br { stroke: var(--muted); stroke-width: 1.4; fill: none; } .rail .br--acc { stroke: var(--accent); }
-  .rail .st circle { fill: var(--bg); stroke-width: 2.5; stroke: var(--muted); }
-  .rail .st--t circle { stroke: var(--ink); } .rail .st--d circle { stroke: var(--accent); fill: var(--accent); }
-  .rail--tall { display: none; max-width: 342px; }
-  @media (max-width: 639px) { .rail--wide { display: none; } .rail--tall { display: block; } .rail-frame { padding: var(--s-4); } }
-  /* career rows */
-  .rows__name small { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
-  /* skills: grouped words, no logos */
-  .skill__list { margin: var(--s-2) 0 0; font: 400 16px/1.7 var(--font-mono); max-width: 60ch; }
-  .skill__icons { --p-h: 88px; }
-  .skill__row { display: flex; align-items: center; gap: var(--s-3); --ax: 24px; --ay: 24px; }
-  .skill__row.at-right { top: 50%; translate: 0 -50%; }
-  .skill__row.at-corner { top: auto; bottom: 24px; }
-  #habilidades .card > h3 { margin-top: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3); letter-spacing: var(--display-tracking); }
-  .skill__icons > * { position: relative; z-index: 1; }
-  .skill__arrow { width: 24px; height: 12px; fill: none; stroke: var(--ground-ink, #111); stroke-width: 1.6; position: relative; z-index: 1; }
-  .skill__plus { font: 400 28px/1 var(--font-display); color: var(--ground-ink, #111); }
-  .skill__icons--pair { justify-content: center; }
-  .ic-file-row { display: inline-flex; align-items: center; gap: var(--s-2); padding: 8px 12px 8px 8px; border-radius: var(--r-sm); background: var(--ic-white); color: #111; font: 500 14px/1.2 var(--font-mono); }
-  .skill__icons { flex: none !important; min-height: 0 !important; height: 140px; }
-  @media (min-width: 1024px) and (max-width: 1279px) { #carreira .rows > li { padding-block: 10px; } #case-goldflow .case { gap: var(--s-2); } }
-  @media (max-width: 639px) { .skill__icons { height: 96px; } }
-  /* the chat */
-  .frame.chat { align-self: stretch; grid-template-rows: auto 1fr auto !important; }
-  .chat__log-wrap { max-height: 420px; }
-  .chat__sugs { align-self: center; }
-  #chat-form { align-self: end; }
-  .frame.chat { display: grid; grid-template-rows: auto auto; align-content: start; align-items: start; justify-content: stretch; gap: var(--s-4); padding: var(--s-6); }
-  .frame.chat::before { display: none; }
-  .chat__label { display: block; font: 500 14px/1.4 var(--font-text); margin-bottom: var(--s-2); }
-  .chat__row { display: flex; gap: var(--s-3); }
-  .chat__log-wrap { overflow-y: auto; display: grid; align-content: start; gap: var(--s-3); min-height: 120px; }
-  #chat-log { display: grid; gap: var(--s-3); }
-  .chat p.msg-user, .chat p.msg-bot { margin: 0; padding: 12px 16px; border-radius: var(--r-md); max-width: 62ch; line-height: 1.55; }
-  .msg-user { justify-self: end; background: var(--action); color: var(--action-ink); }
-  .msg-bot { justify-self: start; background: var(--bg); border: 1px solid var(--line); }
-  .msg-bot.is-loading { color: var(--muted); }
-  .msg-bot.is-loading::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--accent); vertical-align: middle; animation: chat-dot 1s ease-in-out 3; }
-  @keyframes chat-dot { 50% { opacity: .2; } }
-  @media (prefers-reduced-motion: reduce) { .msg-bot.is-loading::after { animation: none; } }
-  .msg-bot a.cite { display: inline-block; margin: 2px 2px 0; padding: 2px 8px; border-radius: var(--r-sm); border: 1px solid color-mix(in oklab, var(--accent) 50%, transparent); color: var(--accent); font-size: var(--t-small); text-decoration: none; }
-  .msg-bot a.cite:hover { background: color-mix(in oklab, var(--accent) 14%, transparent); }
-  .chat__sugs { display: flex; flex-wrap: wrap; gap: var(--s-3); }
-  .chat__sugs .btn { white-space: nowrap; }
-  .btn.btn--secondary { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 45%, transparent); }
-  .chat__status { margin: var(--s-2) 0 0; font-size: var(--t-small); color: var(--muted); }
-  #chat-input { flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 var(--s-4); font: 400 16px var(--font-text); color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
-  #chat-input:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-  #chat-form .btn { height: 48px; }
-  #chat-form .btn:disabled { opacity: .5; cursor: wait; }
-  /* a section the chat cites: a short ring of the accent */
-  .is-cited { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); transition: outline-color 300ms ease; }
-  /* the statement */
-  #numeros .mo-wh__text { font-size: clamp(30px, 3.4vw + 8px, 60px); max-width: 1100px; }
-  @media (min-width: 1024px) { main .wrap > .grid.fill, main .group > .grid.fill { grid-template-rows: minmax(0, 1fr); } }
-  @media (min-width: 640px) and (max-width: 1023px) { #case-ecac, #case-receitanet, #case-ia { --h: 2; } }
-  @media (max-width: 1023px) { .case--cols { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 639px) {
-    .hero__links { display: none; }
-    .hero__name, .hero__role { font-size: 16px; }
-    .hero--centred .hero__c { gap: var(--s-3); }
-    .dia { padding: var(--s-4); }
-    .chat { padding: var(--s-4); }
-    .chat__row { flex-direction: column; }
-    .chat__row .btn { width: 100%; }
-    main .wrap > .grid.fill, main .group > .grid.fill { flex: none; }
-    #case-ecac .grid.fill, #case-receitanet .grid.fill, #case-ia .grid.fill, #habilidades .grid.fill { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
-    .rail-frame { flex: none !important; }
-    #carreira .rows > li { padding-block: 10px; }
-    #carreira .section-head p { display: none; }
-    .dia > svg { max-width: 342px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- type: software (developer portfolio: Python, automation, RPA, systems, applied AI, fiscal domain)
-     deal: hero centred, nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons pill,
-     mark stack, ground sky; palette blue-black-cornflower (light grade: white-link-blue), type funnel
-     moments: word-highlight in #numeros (the figures read as one sentence), iris-opens on #case-goldflow (the inverse band)
-     effect: none (the hero and #numeros are neighbours, so the statement moment is the first beat) -->
-<header class="nav nav--centre">
+<a class="skip" href="#top">Pular para o conteúdo</a>
+
+<header class="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Pular para o conteúdo</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Luis Dutra</a>
+    <a class="brand" href="#top" aria-label="Luis Dutra, início"><svg class="brand__mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="robo-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfe2ff"/>
+      <stop offset=".45" stop-color="#5b9dff"/>
+      <stop offset="1" stop-color="#1d3d7a"/>
+    </linearGradient>
+  </defs>
+  <line x1="16" y1="4.5" x2="16" y2="9" stroke="#8fb9ff" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="16" cy="4" r="2.2" fill="#4fd6c2"/>
+  <rect x="3" y="15" width="2.6" height="6" rx="1.3" fill="#5b9dff"/>
+  <rect x="26.4" y="15" width="2.6" height="6" rx="1.3" fill="#5b9dff"/>
+  <rect x="5.5" y="9" width="21" height="18" rx="6" fill="url(#robo-g)"/>
+  <rect x="5.5" y="9" width="21" height="18" rx="6" fill="none" stroke="#fff" stroke-opacity=".22"/>
+  <rect x="8.5" y="12.5" width="15" height="9" rx="4.5" fill="#0a1222"/>
+  <rect x="11.2" y="15" width="3" height="4" rx="1.5" fill="#4fd6c2"/>
+  <rect x="17.8" y="15" width="3" height="4" rx="1.5" fill="#4fd6c2"/>
+  <rect x="13" y="23.5" width="6" height="1.4" rx=".7" fill="#0a1222" fill-opacity=".55"/>
+</svg>Luis Dutra</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item">
-        <a class="nav__link" href="#case-ecac">Projetos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Automação e RPA</p>
-              <a href="#case-ecac">RPA do e-CAC<span>3 mil CNPJs por dia</span></a>
-              <a href="#case-receitanet">ReceitaNet BX<span>Protocolo binário em Python</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Sistemas e IA</p>
-              <a href="#case-ia">RAG de PER/DCOMP<span>Agente com fontes citadas</span></a>
-              <a href="#case-goldflow">GoldFlow<span>SaaS fiscal em piloto</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#case-goldflow">
-              <div class="panel"><img class="frame__img" src="assets/img/goldflow-notas.webp" alt="Tela de notas recebidas do GoldFlow" loading="lazy" data-source="client" data-subject="GoldFlow, notas recebidas"></div>
-              <span class="t-card">GoldFlow</span>
-              <span class="t-small muted">NF-e, NFC-e, NFS-e e IBS/CBS</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#carreira">Carreira</a></div>
-      <div class="nav__item"><a class="nav__link" href="#habilidades">Habilidades</a></div>
-      <div class="nav__item"><a class="nav__link" href="#chat">Chat</a></div>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#chat">Chat</a>
+      <a href="#capacidades">Capacidades</a>
+      <a href="#laboratorio">Laboratório</a>
+      <a href="#sobre">Sobre</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#case-ecac">Ver projetos</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <a class="btn btn--sm btn--glass nav__cta" href="https://wa.me/5541998380354" rel="noopener">Falar no WhatsApp</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
   </div>
 </header>
 
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#chat">Chat</a>
+    <a href="#capacidades">Capacidades</a>
+    <a href="#laboratorio">Laboratório</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn--light" href="https://wa.me/5541998380354" rel="noopener">Falar no WhatsApp</a>
+</div>
+
 <main id="top">
-  <section class="hero hero--centred" id="perfil" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <p class="hero__name">Luis Carlos Dutra Junior</p>
-        <h1 id="hero-h">Automação fiscal em Python</h1>
-        <p class="hero__role">Desenvolvedor Python · Automação, RPA e Sistemas · IA aplicada</p>
-        <p class="hero__lead">Transformo regra fiscal em sistema que roda sozinho — do robô ao agente de IA. Automações com cerca de 3 mil CNPJs por dia.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#case-ecac">Ver projetos<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="Curriculo_Luis_Carlos_Dutra_Junior.pdf" download>Baixar currículo</a>
-        </div>
-        <p class="hero__links"><a class="link" href="https://www.linkedin.com/in/luis-carlos-dutra-junior-58a1a51b6/" rel="noopener">LinkedIn</a></p>
-      </div>
-      <div class="hero__window" role="img" aria-label="Painel do escritório no GoldFlow, o SaaS fiscal que ele fundou, com dados fictícios">
-        <div class="ly-piece gf-win" aria-hidden="true">
-          <div class="gf-win__bar"><span class="gf-win__dots"><i></i><i></i><i></i></span><span>GoldFlow · Escritório</span></div>
-          <img src="assets/img/goldflow-escritorio.webp" alt="" width="1680" height="970" fetchpriority="high" data-source="client" data-subject="GoldFlow, painel do escritório">
-        </div>
-      </div>
-    </div></div>
-  </section>
 
-  <section class="section statement" id="numeros" data-moment="word-highlight" aria-labelledby="numeros-h">
-    <div class="wrap">
-      <h2 id="numeros-h" class="t-label muted">Números da operação fiscal</h2>
-      <p class="mo-wh__text">Automações que processam cerca de <strong>3 mil CNPJs</strong> e até 300 mil arquivos por dia, mais de 3.300 testes automatizados no GoldFlow e uma equipe de 8 pessoas liderada na OpenCON.</p>
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero__ground" aria-hidden="true"><canvas id="field"></canvas></div>
+  <div class="wrap hero__wrap">
+    <div class="hero__txt">
+      <p class="eyebrow" data-enter><span class="dot" aria-hidden="true"></span>Luis Carlos Dutra Junior · Desenvolvedor Python</p>
+      <h1 id="hero-h" data-enter>Sistemas que tiram o trabalho repetitivo das pessoas.</h1>
+      <p class="hero__lead" data-enter>Backend escalável, automação de ponta a ponta e IA em produção, do requisito ao deploy. Passei mais tempo no domínio fiscal, mas a mesma engenharia serve a qualquer processo.</p>
+      <div class="hero__btns" data-enter>
+        <a class="btn btn--light" href="https://wa.me/5541998380354" rel="noopener">Falar no WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn--glass" href="#trabalhos">Ver trabalhos</a>
+      </div>
+      <dl class="meta" id="numeros" data-enter>
+        <div><dt>CNPJs por dia</dt><dd>~3 mil</dd></div>
+        <div><dt>arquivos por dia</dt><dd>até 300 mil</dd></div>
+        <div><dt>testes no GoldFlow</dt><dd>3.300+</dd></div>
+        <div><dt>equipe que liderei</dt><dd>8 pessoas</dd></div>
+      </dl>
     </div>
-  </section>
 
-  <section class="section" id="case-ecac" style="--hm: 2" aria-labelledby="ecac-h">
-    <div class="wrap">
-      <div class="grid fill">
-        <div class="split-col span-5">
-          <div class="stack-4">
-            <p class="t-label case__ctx">Tributo Justo · set/2025–atual</p>
-            <h2 id="ecac-h">RPA do e‑CAC em escala</h2>
-          </div>
-          <dl class="case">
-            <div><dt>Problema</dt><dd>Coletar e-Processos, Caixa Postal, PER/DCOMP e situação fiscal por CNPJ, com certificado digital.</dd></div>
-            <div><dt>O que construí</dt><dd>A RPA do e-CAC (v1 e v2): troca de perfil por CNPJ, OCR, cache, idempotência e retry, com filas por prioridade.</dd></div>
-            <div><dt>Stack</dt><dd>Python, Celery, Redis, RabbitMQ, S3 multipart, Server-Sent Events.</dd></div>
-            <div><dt>Resultado</dt><dd>Cerca de 3 mil CNPJs e até 300 mil arquivos por dia, com os jobs acompanhados em tempo real.</dd></div>
-          </dl>
-            <p class="case__ask"><button class="link" type="button" data-q="Como funciona a RPA do e-CAC?">Perguntar ao chat sobre este projeto</button></p>
+    <div class="hero__stage" data-enter>
+      <div class="win" data-live data-tilt>
+        <div class="win__bar">
+          <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win__title">coleta-receita</span>
+          <span class="win__env">produção</span>
+          <span class="live">executando</span>
         </div>
-        <div class="frame frame--lit frame--fill dia span-6 start-7">
-          <svg viewBox="0 0 342 470" role="img" aria-labelledby="dia-ecac-t">
-            <title id="dia-ecac-t">Fluxo da RPA do e-CAC: a API ou o agendador publica em duas filas do RabbitMQ, tempo real com alta prioridade e lote com baixa; workers Celery em VMs consultam o e-CAC com certificado digital e enviam os arquivos ao S3, com o andamento no portal por Server-Sent Events.</title>
-            <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
-            <g class="n"><rect x="71" y="8" width="200" height="48" rx="10"/><text class="t1" x="171" y="37">API / agendador</text></g>
-            <rect class="grp" x="4" y="84" width="334" height="112" rx="14"/>
-            <text class="t2 tl" x="18" y="106">RabbitMQ</text>
-            <g class="n n--acc"><rect x="16" y="116" width="147" height="64" rx="10"/><text class="t1" x="89.5" y="143">tempo real</text><text class="t2" x="89.5" y="164">alta prioridade</text></g>
-            <g class="n"><rect x="179" y="116" width="147" height="64" rx="10"/><text class="t1" x="252.5" y="143">lote</text><text class="t2" x="252.5" y="164">baixa prioridade</text></g>
-            <g class="n"><rect x="46" y="226" width="250" height="64" rx="10"/><text class="t1" x="171" y="253">workers Celery</text><text class="t2" x="171" y="274">VMs escaláveis</text></g>
-            <g class="n"><rect x="46" y="318" width="250" height="64" rx="10"/><text class="t1" x="171" y="345">e-CAC</text><text class="t2" x="171" y="366">certificado digital</text></g>
-            <g class="n n--acc"><rect x="26" y="410" width="290" height="56" rx="10"/><text class="t1" x="171" y="433">S3 + SSE</text><text class="t2" x="171" y="453">andamento no portal</text></g>
-            <path class="e e--acc" d="M150 56 V70 H89.5 V114"/>
-            <path class="e" d="M192 56 V70 H252.5 V114"/>
-            <path class="e e--acc" d="M89.5 180 V206 H160 V224"/>
-            <path class="e" d="M252.5 180 V206 H182 V224"/>
-            <path class="e" d="M171 290 V316"/>
-            <path class="e" d="M171 382 V408"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="case-receitanet" style="--hm: 2" aria-labelledby="rn-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="rn-h">ReceitaNet BX: de RPA a protocolo</h2>
-      </div>
-      <div class="grid fill">
-        <div class="split-col span-6"><dl class="case case--cols">
-          <div><dt>Problema</dt><dd>Baixar SPED dependia do aplicativo Java oficial do ReceitaNet BX.</dd></div>
-          <div><dt>O que construí</dt><dd>Uma RPA desktop com visão computacional; depois o protocolo binário em Python.</dd></div>
-          <div><dt>Stack</dt><dd>Python, PyAutoGUI, OpenCV, Tesseract, TLS mútuo, CMS/PKCS7 (SHA-256).</dd></div>
-          <div><dt>Resultado</dt><dd>API de download de SPED em produção: ECD, ECF, EFD Contribuições e EFD ICMS/IPI.</dd></div>
-        </dl>
-          <p class="case__ask"><button class="link" type="button" data-q="Como foi a troca da RPA do ReceitaNet BX pelo protocolo?">Perguntar ao chat sobre este projeto</button></p></div>
-        <div class="frame frame--fill dia span-6 start-7">
-          <svg viewBox="0 0 342 430" role="img" aria-labelledby="dia-rn-t">
-            <title id="dia-rn-t">Antes e depois no ReceitaNet BX: antes, uma RPA desktop com PyAutoGUI, OpenCV e Tesseract operava o aplicativo Java até a Receita; depois, Python fala o protocolo binário com TLS mútuo e assinatura CMS/PKCS7 direto com a Receita e alimenta a API de SPED.</title>
-            <text class="t2" x="85.5" y="18">antes</text>
-            <text class="t2" x="256.5" y="18">depois</text>
-            <g class="n"><rect x="8" y="32" width="155" height="104" rx="10"/><text class="t1" x="85.5" y="58">RPA desktop</text><text class="t2" x="85.5" y="82">PyAutoGUI</text><text class="t2" x="85.5" y="102">OpenCV</text><text class="t2" x="85.5" y="122">Tesseract</text></g>
-            <g class="n n--off"><rect x="8" y="168" width="155" height="64" rx="10"/><text class="t1" x="85.5" y="195">app Java</text><text class="t2" x="85.5" y="216">ReceitaNet BX</text></g>
-            <g class="n"><rect x="8" y="264" width="155" height="48" rx="10"/><text class="t1" x="85.5" y="293">Receita</text></g>
-            <g class="n n--acc"><rect x="179" y="32" width="155" height="104" rx="10"/><text class="t1" x="256.5" y="58">Python</text><text class="t2" x="256.5" y="82">protocolo binário</text><text class="t2" x="256.5" y="102">mTLS</text><text class="t2" x="256.5" y="122">CMS/PKCS7</text></g>
-            <g class="n"><rect x="179" y="264" width="155" height="48" rx="10"/><text class="t1" x="256.5" y="293">Receita</text></g>
-            <g class="n n--acc"><rect x="179" y="348" width="155" height="72" rx="10"/><text class="t1" x="256.5" y="376">API de SPED</text><text class="t2" x="256.5" y="400">ECD · ECF · EFD</text></g>
-            <path class="e" d="M85.5 136 V166"/>
-            <path class="e" d="M85.5 232 V262"/>
-            <path class="e e--acc" d="M256.5 136 V262"/>
-            <path class="e e--acc" d="M256.5 312 V346"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="case-ia" style="--hm: 2" aria-labelledby="ia-h">
-    <div class="wrap">
-      <div class="grid fill">
-        <div class="split-col span-5">
-          <div class="stack-4">
-            <p class="t-label case__ctx">Tributo Justo · set/2026–atual</p>
-            <h2 id="ia-h">IA em produção: RAG de PER/DCOMP</h2>
-          </div>
-          <dl class="case">
-            <div><dt>Problema</dt><dd>Os PER/DCOMP da carteira estão em PDF e precisam virar dados validados e consultáveis.</dd></div>
-            <div><dt>O que construí</dt><dd>Parser determinístico com validação em código e um agente Pydantic AI que cruza SQL somente leitura com busca híbrida no Qdrant.</dd></div>
-            <div><dt>Stack</dt><dd>FastAPI, Celery, MySQL, Qdrant, Gemini, Pydantic AI, S3.</dd></div>
-            <div><dt>Resultado</dt><dd>Respostas em linguagem natural que citam o PER/DCOMP e a página, com conferência das fontes.</dd></div>
-          </dl>
-            <p class="case__ask"><button class="link" type="button" data-q="Como funciona o RAG de PER/DCOMP?">Perguntar ao chat sobre este projeto</button></p>
-        </div>
-        <div class="frame frame--lit frame--fill dia span-6 start-7">
-          <svg viewBox="0 0 342 452" role="img" aria-labelledby="dia-ia-t">
-            <title id="dia-ia-t">Fluxo do RAG de PER/DCOMP: a pergunta vai a um agente Pydantic AI, que consulta SQL somente leitura e o Qdrant em busca híbrida com embeddings Gemini e BM25; a resposta cita o PER/DCOMP e a página, e passa pela conferência das fontes.</title>
-            <g class="n"><rect x="96" y="8" width="150" height="48" rx="10"/><text class="t1" x="171" y="37">Pergunta</text></g>
-            <g class="n n--acc"><rect x="46" y="84" width="250" height="56" rx="10"/><text class="t1" x="171" y="108">agente</text><text class="t2" x="171" y="128">Pydantic AI</text></g>
-            <g class="n"><rect x="8" y="172" width="155" height="84" rx="10"/><text class="t1" x="85.5" y="204">SQL</text><text class="t2" x="85.5" y="226">somente leitura</text></g>
-            <g class="n"><rect x="179" y="172" width="155" height="84" rx="10"/><text class="t1" x="256.5" y="198">Qdrant híbrido</text><text class="t2" x="256.5" y="220">embeddings Gemini</text><text class="t2" x="256.5" y="240">+ BM25</text></g>
-            <g class="n n--acc"><rect x="26" y="288" width="290" height="64" rx="10"/><text class="t1" x="171" y="315">Resposta</text><text class="t2" x="171" y="336">PER/DCOMP e página citados</text></g>
-            <g class="n"><rect x="56" y="384" width="230" height="56" rx="10"/><text class="t1" x="171" y="417">conferência das fontes</text></g>
-            <path class="e" d="M171 56 V82"/>
-            <path class="e" d="M150 140 V156 H85.5 V170"/>
-            <path class="e" d="M192 140 V156 H256.5 V170"/>
-            <path class="e" d="M85.5 256 V272 H160 V286"/>
-            <path class="e" d="M256.5 256 V272 H182 V286"/>
-            <path class="e e--acc" d="M171 352 V382"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2 ground-inverse" id="case-goldflow" style="--hm: 2" data-moment="iris-opens" data-moment-opts='{"from": "base"}' aria-labelledby="gf-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="grid fill">
-          <div class="split-col span-5">
-            <div class="stack-4">
-              <p class="t-label case__ctx">Fundador e desenvolvedor · set/2026–atual</p>
-              <h2 id="gf-h">GoldFlow, SaaS fiscal para pequenas empresas</h2>
+        <div class="win__body" aria-hidden="true">
+          <ul class="win__side">
+            <li class="on">Visão geral</li><li>Filas</li><li>Workers</li><li>Execuções</li><li>Alertas</li>
+          </ul>
+          <div class="win__main">
+            <div class="pipe">
+              <div class="st">
+                <p class="st__h">Entrada</p>
+                <p class="st__t">carteira de CNPJs</p>
+                <div class="ticker"><ul>
+                  <li>04.•••.•••/0001-••</li><li>11.•••.•••/0001-••</li><li>27.•••.•••/0002-••</li><li>08.•••.•••/0001-••</li><li>33.•••.•••/0001-••</li>
+                  <li>04.•••.•••/0001-••</li><li>11.•••.•••/0001-••</li><li>27.•••.•••/0002-••</li><li>08.•••.•••/0001-••</li><li>33.•••.•••/0001-••</li>
+                </ul></div>
+              </div>
+              <div class="st">
+                <p class="st__h">Filas Redis</p>
+                <div class="lane lane--a"><span>Integra · por módulo</span><b><i></i><i></i><i></i></b></div>
+                <div class="lane lane--b"><span>e-CAC · por certificado</span><b><i></i><i></i><i></i></b></div>
+              </div>
+              <div class="st">
+                <p class="st__h">Workers Celery</p>
+                <p class="st__t">escala de 4 a 10</p>
+                <div class="wk" data-workers><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="st">
+                <p class="st__h">Saída</p>
+                <p class="st__t">Odoo e S3</p>
+                <ul class="outs"><li>despacho decisório</li><li>termo de intimação</li><li>análise preliminar</li></ul>
+              </div>
             </div>
-            <dl class="case">
-              <div><dt>Problema</dt><dd>Pequenas empresas e contadores precisam emitir NF-e, NFC-e e NFS-e e se preparar para IBS/CBS.</dd></div>
-              <div><dt>O que construí</dt><dd>Emissão de notas, PDV, notas recebidas, estoque com custo médio e integração com a Hotmart.</dd></div>
-              <div><dt>Stack</dt><dd>FastAPI, PostgreSQL, Celery, Redis, Nuxt 4, Vue 3, TypeScript.</dd></div>
-              <div><dt>Resultado</dt><dd>Piloto com um escritório contábil e mais de 3.300 testes automatizados.</dd></div>
-            </dl>
-            <p class="case__ask"><button class="link" type="button" data-q="O que o GoldFlow faz?">Perguntar ao chat sobre este projeto</button></p>
-          </div>
-          <div class="shot frame--fill span-6 start-7"><img src="assets/img/goldflow-empresa.webp" alt="Tela da empresa no GoldFlow, com dados fictícios" width="1680" height="970" loading="lazy" data-source="client" data-subject="GoldFlow, cadastro da empresa"></div>
-        </div>
-      </div>
-      <div class="group">
-        <p class="t-lead measure">Emissão de NFS-e e notas recebidas no mesmo painel, já com IBS/CBS.</p>
-        <div class="grid fill" style="margin-top: var(--s-6)">
-          <div class="shot shot--fill span-6"><img src="assets/img/goldflow-nfse.webp" alt="Emissão de NFS-e no GoldFlow, com dados fictícios" width="1680" height="970" loading="lazy" data-source="client" data-subject="GoldFlow, emissão de NFS-e"></div>
-          <div class="shot shot--fill span-6"><img src="assets/img/goldflow-notas.webp" alt="Notas recebidas no GoldFlow, com dados fictícios" width="1680" height="970" loading="lazy" data-source="client" data-subject="GoldFlow, notas recebidas"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section g2" id="carreira" style="--hm: 2" aria-labelledby="carreira-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="carreira-h">Carreira desde 2014</h2>
-          <p>Do escritório contábil ao desenvolvimento, com a regra fiscal como fio.</p>
-        </div>
-        <div class="frame frame--lit fill rail-frame"><svg class="rail rail--wide" viewBox="0 0 980 230" role="img" aria-labelledby="rail-t"><title id="rail-t">Linha do tempo da carreira, de 2014 a hoje: Astracon e Jesus Contábil em escritório contábil; Tahto, onde começou a desenvolver em 2023 nas operações de TI e foi promovido a Analista I de Desenvolvimento de Sistemas; OpenCON como desenvolvedor Python e gerente de uma equipe de 8; Tributo Justo como desenvolvedor Python pleno.</title><text class="t2 tl" x="70" y="34">escritório contábil</text><path class="br" d="M70 48 H210"/><text class="t2 tl" x="350" y="34">desenvolvimento</text><path class="br br--acc" d="M350 48 H910"/><path class="ln" d="M70 124 H910"/><g class="st st--c"><text class="t2" x="70" y="100">2014</text><circle cx="70" cy="124" r="8"/><text class="t1" x="70" y="168">Astracon</text><text class="t2" x="70" y="192">assistente fiscal</text><text class="t2" x="70" y="214">2014–2018</text></g><g class="st st--c"><text class="t2" x="210" y="100">2018</text><circle cx="210" cy="124" r="8"/><text class="t1" x="210" y="168">Jesus Contábil</text><text class="t2" x="210" y="192">depto. pessoal</text><text class="t2" x="210" y="214">2018–2022</text></g><g class="st st--d"><text class="t2" x="350" y="100">2023</text><circle cx="350" cy="124" r="8"/><text class="t1" x="350" y="168">Tahto</text><text class="t2" x="350" y="192">operações de TI</text><text class="t2" x="350" y="214">2023–2024</text></g><g class="st st--d"><text class="t2" x="490" y="100">2024</text><circle cx="490" cy="124" r="8"/><text class="t1" x="490" y="168">Tahto</text><text class="t2" x="490" y="192">analista dev I</text><text class="t2" x="490" y="214">fev–nov/2024</text></g><g class="st st--d"><text class="t2" x="630" y="100">2024</text><circle cx="630" cy="124" r="8"/><text class="t1" x="630" y="168">OpenCON</text><text class="t2" x="630" y="192">dev Python</text><text class="t2" x="630" y="214">nov/24–abr/25</text></g><g class="st st--d"><text class="t2" x="770" y="100">2025</text><circle cx="770" cy="124" r="8"/><text class="t1" x="770" y="168">OpenCON</text><text class="t2" x="770" y="192">gerente, 8 pessoas</text><text class="t2" x="770" y="214">abr–set/2025</text></g><g class="st st--d"><text class="t2" x="910" y="100">2025</text><circle cx="910" cy="124" r="8"/><text class="t1" x="910" y="168">Tributo Justo</text><text class="t2" x="910" y="192">dev Python pleno</text><text class="t2" x="910" y="214">set/2025–atual</text></g></svg><svg class="rail rail--tall" viewBox="0 0 342 378" role="img" aria-labelledby="rail-t2"><title id="rail-t2">Linha do tempo da carreira, de 2014 a hoje, de Astracon a Tributo Justo.</title><path class="ln" d="M16 20 V344"/><g class="st st--c"><circle cx="16" cy="20" r="7"/><text class="t1 tl" x="40" y="25">Astracon</text><text class="t2 tl" x="40" y="44">assistente fiscal</text><text class="t2 tr" x="336" y="25">2014</text></g><g class="st st--c"><circle cx="16" cy="74" r="7"/><text class="t1 tl" x="40" y="79">Jesus Contábil</text><text class="t2 tl" x="40" y="98">depto. pessoal</text><text class="t2 tr" x="336" y="79">2018</text></g><g class="st st--d"><circle cx="16" cy="128" r="7"/><text class="t1 tl" x="40" y="133">Tahto</text><text class="t2 tl" x="40" y="152">operações de TI</text><text class="t2 tr" x="336" y="133">2023</text></g><g class="st st--d"><circle cx="16" cy="182" r="7"/><text class="t1 tl" x="40" y="187">Tahto</text><text class="t2 tl" x="40" y="206">analista de desenvolvimento I</text><text class="t2 tr" x="336" y="187">2024</text></g><g class="st st--d"><circle cx="16" cy="236" r="7"/><text class="t1 tl" x="40" y="241">OpenCON</text><text class="t2 tl" x="40" y="260">dev Python</text><text class="t2 tr" x="336" y="241">2024</text></g><g class="st st--d"><circle cx="16" cy="290" r="7"/><text class="t1 tl" x="40" y="295">OpenCON</text><text class="t2 tl" x="40" y="314">gerente, 8 pessoas</text><text class="t2 tr" x="336" y="295">2025</text></g><g class="st st--d"><circle cx="16" cy="344" r="7"/><text class="t1 tl" x="40" y="349">Tributo Justo</text><text class="t2 tl" x="40" y="368">dev Python pleno</text><text class="t2 tr" x="336" y="349">2025</text></g></svg></div>
-      </div>
-      <ul class="rows">
-        <li id="exp-tributo-justo"><span class="rows__name">Desenvolvedor Python Pleno · Tributo Justo</span><p>Automações fiscais em escala, e-CAC, ReceitaNet BX, RAG e o portal em C#/.NET.</p><span class="rows__value">set/2025–atual</span></li>
-        <li id="exp-opencon-gerente"><span class="rows__name">Gerente de Desenvolvimento de Sistemas · OpenCON</span><p>Liderou 8 pessoas; entrega e incidentes com Scrum e ITIL.</p><span class="rows__value">abr–set/2025</span></li>
-        <li id="exp-opencon-dev"><span class="rows__name">Desenvolvedor Python · OpenCON</span><p>RPAs de NFS-e para MEI e de guias DAS; Microsoft Graph.</p><span class="rows__value">nov/2024–abr/2025</span></li>
-        <li id="exp-tahto-analista"><span class="rows__name">Analista I de Desenvolvimento de Sistemas · Tahto</span><p>Automações em Python e C#; REST, Oracle, mainframe e Grafana.</p><span class="rows__value">fev–nov/2024</span></li>
-        <li id="exp-tahto-operacoes"><span class="rows__name">Assistente de Operações de TI · Tahto</span><p>Automações em Python para a operação e monitoramento de RPAs.</p><span class="rows__value">fev/2023–fev/2024</span></li>
-        <li id="exp-jesus-contabil"><span class="rows__name">Assistente de Pessoal · Jesus Assessoria Contábil</span><p>Departamento pessoal em escritório contábil.</p><span class="rows__value">set/2018–set/2022</span></li>
-        <li id="exp-astracon"><span class="rows__name">Assistente Fiscal, como MEI · Astracon Contabilidade</span><p>Rotinas fiscais e contábeis; início da vivência em escritório contábil.</p><span class="rows__value">2014–2018</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="habilidades" style="--hm: 2" aria-labelledby="hab-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="hab-h">Habilidades em RPA, backend, IA e fiscal</h2>
-      </div>
-      <div class="grid fill">
-        <article class="card card--open span-6" id="skill-rpa"><div class="panel panel--top skill__icons" role="img" aria-label="Playwright, Selenium, certificado digital"><div class="stage"><div class="at-corner skill__row"><span class="ic-tile ic-tile--56"><img class="ic" src="assets/icons/playwright.svg" alt=""></span><span class="ic-tile ic-tile--56"><img class="ic" src="assets/icons/selenium.svg" alt=""></span><span class="ic-tile ic-tile--56"><img class="ic" src="assets/icons/cert.svg" alt=""></span></div></div></div><h3>Automação e RPA</h3><p class="skill__list">Playwright · Selenium · PyAutoGUI · OCR (Tesseract, OpenCV) · certificado A1/A3 · CMS/PKCS7</p></article>
-        <article class="card card--open span-6" id="skill-backend"><div class="panel panel--top skill__icons skill__icons--flow" role="img" aria-label="Python, FastAPI, RabbitMQ, Redis, Docker"><div class="stage"><div class="at-center skill__row"><span class="ic-tile ic-tile--48"><img class="ic" src="assets/icons/fastapi.svg" alt=""></span><svg class="skill__arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1.5 21 6l-5 4.5"/></svg><span class="ic-tile ic-tile--48"><img class="ic" src="assets/icons/rabbitmq.svg" alt=""></span><svg class="skill__arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1.5 21 6l-5 4.5"/></svg><span class="ic-tile ic-tile--48"><img class="ic" src="assets/icons/redis.svg" alt=""></span><svg class="skill__arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h20M16 1.5 21 6l-5 4.5"/></svg><span class="ic-tile ic-tile--48"><img class="ic" src="assets/icons/docker.svg" alt=""></span></div></div></div><h3>Backend e sistemas</h3><p class="skill__list">Python · FastAPI · PostgreSQL · C#/.NET · Celery · Redis · RabbitMQ · Docker · Terraform</p></article>
-        <article class="card card--open span-6" id="skill-ia"><div class="panel panel--top skill__icons skill__icons--pair" role="img" aria-label="Gemini, Qdrant"><div class="stage"><div class="at-right skill__row"><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/gemini.svg" alt=""></span><span class="skill__plus" aria-hidden="true">+</span><span class="ic-tile ic-tile--72"><img class="ic" src="assets/icons/qdrant.svg" alt=""></span></div></div></div><h3>IA aplicada</h3><p class="skill__list">Gemini · RAG · Qdrant (denso + BM25) · Pydantic AI · tool calling · MCP</p></article>
-        <article class="card card--open span-6" id="skill-fiscal"><div class="panel panel--top skill__icons skill__icons--files" role="img" aria-label="XML fiscal, PDF"><div class="stage"><div class="at-corner skill__row"><span class="ic-file-row"><img class="ic ic-32" src="assets/icons/xml.svg" alt=""><span>NF-e, NFC-e, NFS-e</span></span><span class="ic-file-row"><img class="ic ic-32" src="assets/icons/pdf.svg" alt=""><span>PER/DCOMP</span></span></div></div></div><h3>Domínio fiscal</h3><p class="skill__list">NF-e · NFC-e · NFS-e · SPED · DAS · e-CAC · PER/DCOMP · IBS/CBS</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="chat" aria-labelledby="chat-h">
-    <div class="wrap">
-      <div class="grid fill">
-        <div class="split-col span-5">
-          <div class="stack-4">
-            <h2 id="chat-h">Chat com o currículo do Luis</h2>
-            <p class="t-lead">Pergunte sobre mim: um assistente responde com base neste currículo e cita a seção de onde tirou cada resposta.</p>
+            <ol class="log" data-log="3"></ol>
           </div>
         </div>
-        <div class="frame chat ui ui-live span-6 start-7">
-          <div class="chat__log-wrap">
-            <p class="msg-bot">Pergunte sobre experiência, projetos ou stack. Cada resposta traz o link da seção citada.</p>
-            <div id="chat-log" aria-live="polite"></div>
-          </div>
-          <div class="chat__sugs">
-            <button class="btn btn--secondary" type="button" data-q="Que experiência ele tem com RPA?">Experiência com RPA</button>
-            <button class="btn btn--secondary" type="button" data-q="Já colocou IA em produção?">IA em produção</button>
-            <button class="btn btn--secondary" type="button" data-q="Conhece SPED e reforma tributária?">SPED e reforma tributária</button>
-          </div>
-          <form id="chat-form">
-            <label class="chat__label" for="chat-input">Sua pergunta</label>
-            <div class="chat__row">
-              <input id="chat-input" maxlength="500" aria-label="Sua pergunta" autocomplete="off">
-              <button class="btn btn--secondary" type="submit">Enviar pergunta</button>
-            </div>
-            <p class="chat__status" role="status">Respostas em português, com a seção citada.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="footer closing" id="contato" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Quatro projetos fiscais em produção</h2>
-        <p>Curitiba (PR), remoto ou híbrido. Contato por e-mail, LinkedIn ou WhatsApp logo abaixo.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#case-ecac">Ver projetos<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Luis Dutra</a>
-          <p class="footer__lede">Python para o domínio fiscal</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Projetos</h3><ul><li><a href="#case-ecac">e-CAC</a></li><li><a href="#case-receitanet">ReceitaNet BX</a></li><li><a href="#case-ia">RAG</a></li><li><a href="#case-goldflow">GoldFlow</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="mailto:luiscarlosdutrajunior23@gmail.com">E-mail</a></li><li><a href="https://www.linkedin.com/in/luis-carlos-dutra-junior-58a1a51b6/" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/dutradev28" rel="noopener">GitHub</a></li><li><a href="https://wa.me/5541998380354" rel="noopener">WhatsApp</a></li><li><a href="Curriculo_Luis_Carlos_Dutra_Junior.pdf" download>Currículo em PDF</a></li></ul></div>
-        <div class="span-4 footer__col" id="formacao"><h3>Formação e idiomas</h3><ul>
-          <li>Análise e Desenvolvimento de Sistemas, UNOPAR, 2023–2025 (concluído)</li>
-          <li>Ciências Contábeis, UniCesumar, 2021–2022 (trancado)</li>
-          <li>Português nativo, inglês intermediário</li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Luis Carlos Dutra Junior</span>
-        <div class="socials"></div>
       </div>
     </div>
   </div>
-</footer>
+</section>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<!-- TRABALHOS -->
+<section class="sec" id="trabalhos" aria-labelledby="work-h">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Trabalhos</p>
+      <h2 id="work-h">Cinco sistemas que construí.</h2>
+      <p class="head__p">Do robô ao agente de IA: filas, protocolos, validação e produto, cada um resolvendo um problema real de operação.</p>
+    </header>
+
+    <div class="bento">
+      <article class="card card--7" id="case-ecac">
+        <div class="card__vis">
+          <div class="ui ui--flow" data-live>
+            <div class="ui__bar"><span>duas frentes · Receita Federal</span><span class="live">workers 4–10</span></div>
+            <div aria-hidden="true">
+              <div class="flow">
+                <p class="flow__h"><b class="tag tag--blue">A</b>API Integra Contador · SERPRO</p>
+                <ol class="flow__row">
+                  <li>OAuth<small>certificado + procuração</small></li>
+                  <li class="hi">filas Redis<small>uma por módulo</small></li>
+                  <li>classificador<small>por setor</small></li>
+                  <li>Odoo Helpdesk<small>card sem duplicar</small></li>
+                </ol>
+              </div>
+              <div class="flow">
+                <p class="flow__h"><b class="tag tag--aqua">B</b>RPA do e-CAC · v2</p>
+                <ol class="flow__row">
+                  <li>roteador<small>CNPJ → certificado</small></li>
+                  <li class="hi">fila do certificado<small>sessão viva</small></li>
+                  <li>patchright<small>hCaptcha com Gemini</small></li>
+                  <li>OCR<small>S3 · portal · Odoo</small></li>
+                </ol>
+              </div>
+              <ol class="log log--case" data-log="4"></ol>
+            </div>
+          </div>
+        </div>
+        <div class="card__txt">
+          <p class="card__n">01 · Tributo Justo</p>
+          <h3>Integra Contador e RPA do e&#8209;CAC</h3>
+          <p>As duas frentes de coleta da Receita Federal: a API do SERPRO, com uma tarefa por empresa em filas Redis por módulo, e uma RPA do e-CAC para o que a API não entrega, com sessão viva por certificado. Quando a RPA é bloqueada, o usuário envia o PDF e o mesmo parser processa.</p>
+          <p class="stack">FastAPI · Celery · Redis · DDD · patchright · Gemini · Tesseract · Grafana</p>
+          <button class="ask" type="button" data-q="Que experiência ele tem com RPA?">Perguntar ao chat <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+
+      <article class="card card--5" id="case-receitanet">
+        <div class="card__vis">
+          <div class="ui ui--proto" aria-hidden="true">
+            <ol class="evo">
+              <li><span>v1</span><b>RPA visual</b><em>PyAutoGUI · OpenCV · Tesseract</em></li>
+              <li><span>v2</span><b>Protocolo binário</b><em>TLS mútuo · CMS/PKCS7 SHA-256</em></li>
+              <li class="now"><span>v3</span><b>CertBridge</b><em>a chave do cliente não sai da máquina</em></li>
+            </ol>
+            <div class="dl">
+              <div class="dl__row"><span>download retomado por offset</span><span>SSE via Redis</span></div>
+              <div class="dl__bar"><i></i></div>
+            </div>
+            <div class="chips"><span>ECD</span><span>ECF</span><span>EFD Contribuições</span><span>EFD ICMS/IPI</span></div>
+          </div>
+        </div>
+        <div class="card__txt">
+          <p class="card__n">02 · Tributo Justo</p>
+          <h3>ReceitaNet BX: de RPA visual a protocolo</h3>
+          <p>Começou como RPA desktop com visão computacional. Depois, o protocolo binário foi reimplementado em Python, sem o aplicativo oficial, e virou uma API de download de SPED. Por fim veio o CertBridge, que assina com a chave do cliente sem tirá-la da máquina dele.</p>
+          <p class="stack">Python · TLS mútuo · CMS/PKCS7 · SSE · Redis · S3 · Tauri 2 · .NET · Vue</p>
+        </div>
+      </article>
+
+      <article class="card card--7" id="case-ia">
+        <div class="card__vis">
+          <div class="ui ui--graph" aria-hidden="true">
+            <div class="g">
+              <span class="g__n">Guarda de entrada</span>
+              <span class="g__n">Classificador</span>
+              <div class="g__fan">
+                <span class="g__n g__n--s">PER/DCOMP</span>
+                <span class="g__n g__n--s">Legislação fiscal</span>
+                <span class="g__n g__n--s">Créditos de INSS</span>
+              </div>
+              <span class="g__n g__n--end">Conferência de fontes</span>
+              <i class="g__pulse"></i>
+            </div>
+            <div class="chips"><span>SQL somente leitura</span><span>Qdrant · Gemini + BM25</span><span>cita PER/DCOMP e página</span></div>
+          </div>
+        </div>
+        <div class="card__txt">
+          <p class="card__n">03 · IA em produção</p>
+          <h3>RAG multiagente de PER/DCOMP</h3>
+          <p>PDFs de PER/DCOMP da carteira viram dados validados e consultáveis em linguagem natural. Um grafo de agentes responde, e cada valor, CNPJ e número precisa vir do SQL ou de um trecho recuperado.</p>
+          <p class="stack">Pydantic AI · pydantic-graph · Qdrant · Gemini · FastAPI · MySQL</p>
+          <button class="ask" type="button" data-q="Já colocou IA em produção?">Perguntar ao chat <span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+
+      <article class="card card--5" id="case-validasped">
+        <div class="card__vis">
+          <div class="ui ui--sped" aria-hidden="true">
+            <div class="pva"><span>paridade com o PVA</span><b>12.2.8</b></div>
+            <div class="blocks"><span>0</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>P</span><span>Q</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span></div>
+            <p class="ui__note">próximo: EFD Contribuições · PVA 6.2.0</p>
+          </div>
+        </div>
+        <div class="card__txt">
+          <p class="card__n">04 · Tributo Justo</p>
+          <h3>ValidaSPED</h3>
+          <p>Validador da ECF em Python: centenas de regras verificadas contra um corpus de arquivos reais. Também gera o arquivo final, a assinatura e o JSON de transmissão.</p>
+          <p class="stack">Python · testes automatizados · ECF</p>
+        </div>
+      </article>
+
+      <article class="card card--12 card--wide" id="case-goldflow">
+        <div class="card__txt">
+          <p class="card__n">05 · Fundador</p>
+          <h3>GoldFlow, SaaS fiscal</h3>
+          <p>Para pequenas empresas e contadores: NF-e, NFC-e no PDV, NFS-e, notas recebidas, estoque com custo médio, IBS/CBS e integração com a Hotmart. Em piloto com um escritório contábil.</p>
+          <p class="stack">FastAPI · PostgreSQL · Celery · Redis · Nuxt 4 · Vue 3 · TypeScript</p>
+          <p class="figure"><b>3.300+</b> testes automatizados, CI/CD com GitHub Actions</p>
+          <button class="ask" type="button" data-q="O que o GoldFlow faz?">Perguntar ao chat <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="card__vis shots">
+          <figure class="shot shot--back"><img src="assets/img/goldflow-nfse.webp" width="1680" height="970" alt="Tela de emissão de NFS-e do GoldFlow, com dados fictícios" loading="lazy"></figure>
+          <figure class="shot shot--front"><img src="assets/img/goldflow-notas.webp" width="1685" height="967" alt="Tela de notas emitidas do GoldFlow, com dados fictícios" loading="lazy"></figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="sec chat" id="chat" aria-labelledby="chat-h">
+  <div class="wrap chat__wrap">
+    <div class="chat__side">
+      <img class="chat__bot" src="assets/favicon.svg" alt="" width="64" height="64">
+      <p class="eyebrow">Chat</p>
+      <h2 id="chat-h">Pergunte ao portfólio.</h2>
+      <p class="head__p">O assistente responde só com o que está nesta página e aponta a seção de onde tirou cada resposta. Também compara uma vaga com a minha experiência.</p>
+      <p class="sugs__h">Perguntas sugeridas</p>
+      <ul class="sugs">
+        <li><button type="button" data-q="Que experiência ele tem com RPA?">Que experiência ele tem com RPA?<span aria-hidden="true">→</span></button></li>
+        <li><button type="button" data-q="Já colocou IA em produção?">Já colocou IA em produção?<span aria-hidden="true">→</span></button></li>
+        <li><button type="button" data-q="Só trabalha com o domínio fiscal?">Só trabalha com o domínio fiscal?<span aria-hidden="true">→</span></button></li>
+        <li><button type="button" data-q="Já liderou equipe?">Já liderou equipe?<span aria-hidden="true">→</span></button></li>
+      </ul>
+    </div>
+
+    <div class="console win">
+      <div class="win__bar">
+        <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="modes" role="tablist" aria-label="Modo do chat">
+          <button class="mode" type="button" role="tab" id="tab-pergunta" aria-controls="chat-form" aria-selected="true" data-mode="pergunta">Pergunta</button>
+          <button class="mode" type="button" role="tab" id="tab-vaga" aria-controls="vaga-form" aria-selected="false" data-mode="vaga" tabindex="-1">Cole a vaga</button>
+        </div>
+        <span class="win__env" id="chat-mode-label">modo pergunta</span>
+      </div>
+      <div id="chat-log" aria-live="polite"></div>
+      <form id="chat-form" role="tabpanel" aria-labelledby="tab-pergunta">
+        <label class="field__l" for="chat-input">Sua pergunta</label>
+        <div class="field">
+          <input id="chat-input" maxlength="500" autocomplete="off" placeholder="Pergunte sobre projetos, stack ou experiência">
+          <button class="btn btn--light btn--sm" type="submit">Enviar <span class="arr" aria-hidden="true">↵</span></button>
+        </div>
+      </form>
+      <form id="vaga-form" role="tabpanel" aria-labelledby="tab-vaga" hidden>
+        <label class="field__l" for="vaga-input">Texto da vaga <span id="vaga-count">0/4000</span></label>
+        <textarea id="vaga-input" maxlength="4000" rows="5" placeholder="Cole aqui a descrição da vaga"></textarea>
+        <button class="btn btn--light btn--sm" type="submit">Comparar com a vaga <span class="arr" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CAPACIDADES -->
+<section class="sec" id="capacidades" aria-labelledby="caps-h">
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Capacidades</p>
+      <h2 id="caps-h">Do código à produção, e depois dela.</h2>
+      <p class="head__p">Entrego o sistema rodando, escalando e monitorado, não só o código.</p>
+    </header>
+    <div class="caps">
+      <article class="cap card" id="skill-backend">
+        <div class="icons" aria-hidden="true"><img src="assets/icons/python.svg" alt=""><img src="assets/icons/fastapi.svg" alt=""><img src="assets/icons/postgres.svg" alt=""><img src="assets/icons/redis.svg" alt=""></div>
+        <h3>Backend e sistemas</h3>
+        <p>Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, MySQL, MongoDB e C#/.NET com DDD e CQRS.</p>
+      </article>
+      <article class="cap card" id="skill-rpa">
+        <div class="icons" aria-hidden="true"><img src="assets/icons/playwright.svg" alt=""><img src="assets/icons/selenium.svg" alt=""><img src="assets/icons/python.svg" alt=""></div>
+        <h3>Automação e RPA</h3>
+        <p>Playwright, patchright, Selenium, PyAutoGUI, OCR com Tesseract e OpenCV, certificado A1/A3 e sessões persistentes por certificado.</p>
+      </article>
+      <article class="cap card" id="skill-ia">
+        <div class="icons" aria-hidden="true"><img src="assets/icons/gemini.svg" alt=""><img src="assets/icons/qdrant.svg" alt=""></div>
+        <h3>IA aplicada</h3>
+        <p>Gemini multimodal e embeddings, RAG, busca híbrida no Qdrant, grafos multiagente com Pydantic AI, tool calling, guardrails, MCP e Batch API.</p>
+      </article>
+      <article class="cap card" id="skill-fiscal">
+        <div class="icons icons--txt" aria-hidden="true"><span>NF-e</span><span>SPED</span><span>e-CAC</span></div>
+        <h3>Domínio fiscal</h3>
+        <p>NF-e, NFC-e, NFS-e, SPED e PVA, eSocial, DAS, e-CAC, Integra Contador, PER/DCOMP, DCTFWeb e IBS/CBS.</p>
+      </article>
+    </div>
+    <ul class="caps__more">
+      <li><b>APIs e integrações</b><span>REST · WebSocket · Server-Sent Events · TLS mútuo · CMS/PKCS7 · Microsoft Graph</span></li>
+      <li><b>Processamento distribuído</b><span>Celery · Redis · RabbitMQ · filas por prioridade · retry com backoff · idempotência</span><img src="assets/icons/rabbitmq.svg" alt="" aria-hidden="true"></li>
+      <li><b>Infra e CI/CD</b><span>Docker · GitHub Actions · Terraform · AWS S3 · Linux</span><img src="assets/icons/docker.svg" alt="" aria-hidden="true"><img src="assets/icons/aws.svg" alt="" aria-hidden="true"></li>
+      <li><b>Observabilidade</b><span>Grafana · Prometheus · Loki · Alloy · alerta quando as tentativas acabam</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- LABORATÓRIO -->
+<section class="sec" id="laboratorio" aria-labelledby="lab-h">
+  <div class="wrap lab">
+    <header class="head head--side">
+      <p class="eyebrow">Laboratório</p>
+      <h2 id="lab-h">Ferramentas em evolução.</h2>
+      <p class="head__p">Peças que nasceram dentro dos sistemas acima e que sigo evoluindo.</p>
+    </header>
+    <ol class="lab__list">
+      <li><span class="lab__n">L/01</span><div><h3>MCP e tool calling</h3><p>Ferramentas definidas em código para o modelo consultar sistemas, como o SQL somente leitura do RAG.</p></div><span class="lab__s">MCP · Pydantic AI</span></li>
+      <li><span class="lab__n">L/02</span><div><h3>Grafo multiagente</h3><p>Guarda de entrada, classificador, especialistas e conferência de fontes, cada etapa um nó do grafo.</p></div><span class="lab__s">pydantic-graph</span></li>
+      <li><span class="lab__n">L/03</span><div><h3>Fork do hcaptcha-challenger</h3><p>Fork que mantenho e evoluo com Gemini multimodal; resolve o captcha dos robôs do e-CAC, do eSocial e do Simples Nacional.</p></div><span class="lab__s">Gemini · Python</span></li>
+      <li><span class="lab__n">L/04</span><div><h3>Navegador com sessão viva</h3><p>Cada worker mantém a sessão do seu certificado entre tarefas e reaproveita o login para chamar os serviços REST do portal.</p></div><span class="lab__s">patchright · Celery</span></li>
+      <li><span class="lab__n">L/05</span><div><h3>CertBridge</h3><p>Conecta por WebSocket seguro a um hub na API, assina o PKCS#7 e abre o túnel mTLS com a chave não exportável.</p></div><span class="lab__s">Tauri 2 · .NET · Vue</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sec" id="sobre" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about">
+      <div class="about__txt" id="perfil">
+        <p class="eyebrow">Sobre</p>
+        <h2 id="about-h">Do escritório contábil ao código.</h2>
+        <p class="about__lead">Comecei em 2014 num escritório de contabilidade. Em 2023 comecei a desenvolver na Tahto e, desde então, levo essa vivência de operação para dentro dos sistemas.</p>
+        <p>RPAs em portais com certificado digital e captcha, integrações com APIs e protocolos, filas e workers distribuídos, observabilidade e IA generativa em produção. Já automatizei operação de TI, dados em mainframe e Oracle, documentos no OneDrive via Microsoft Graph, atendimento e campanhas de WhatsApp, e portais públicos como e-CAC, ReceitaNet e eSocial. Fui gerente de uma equipe de 8 pessoas e fundei o GoldFlow.</p>
+      </div>
+      <dl class="facts" id="formacao">
+        <div><dt>Formação</dt><dd>Análise e Desenvolvimento de Sistemas · UNOPAR, 2023–2025 (concluído)<br><span>Ciências Contábeis · UniCesumar, 2021–2022 (trancado)</span></dd></div>
+        <div><dt>Idiomas</dt><dd>Português nativo · inglês intermediário</dd></div>
+        <div><dt>Base</dt><dd>Curitiba (PR) · remoto ou híbrido</dd></div>
+      </dl>
+    </div>
+
+    <div class="tl" role="list" aria-label="Linha do tempo profissional">
+      <div class="tl__axis" aria-hidden="true"><span>2014</span><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span><i class="tl__band">desenvolvimento, desde 2023</i></div>
+      <div class="tl__row" role="listitem" id="exp-astracon" style="--a:2014;--b:2018"><p><b>Astracon Contabilidade</b><span>Assistente fiscal, como MEI · 2014–2018</span></p><span class="tl__bar"></span></div>
+      <div class="tl__row" role="listitem" id="exp-jesus-contabil" style="--a:2018.67;--b:2022.67"><p><b>Jesus Assessoria Contábil</b><span>Assistente de pessoal · set/2018–set/2022</span></p><span class="tl__bar"></span></div>
+      <div class="tl__row tl__row--dev" role="listitem" id="exp-tahto-operacoes" style="--a:2023.08;--b:2024.08"><p><b>Tahto</b><span>Assistente de Operações de TI, início no desenvolvimento · fev/2023–fev/2024</span></p><span class="tl__bar"></span></div>
+      <div class="tl__row tl__row--dev" role="listitem" id="exp-tahto-analista" style="--a:2024.08;--b:2024.83"><p><b>Tahto</b><span>Analista I de Desenvolvimento de Sistemas · fev–nov/2024</span></p><span class="tl__bar"></span></div>
+      <div class="tl__row tl__row--dev" role="listitem" id="exp-opencon-dev" style="--a:2024.83;--b:2025.25"><p><b>OpenCON</b><span>Desenvolvedor Python · nov/2024–abr/2025</span></p><span class="tl__bar"></span></div>
+      <div class="tl__row tl__row--dev" role="listitem" id="exp-opencon-gerente" style="--a:2025.25;--b:2025.67"><p><b>OpenCON</b><span>Gerente de Desenvolvimento, equipe de 8 · abr–set/2025</span></p><span class="tl__bar"></span></div>
+      <div class="tl__row tl__row--now" role="listitem" id="exp-tributo-justo" style="--a:2025.67;--b:2027"><p><b>Tributo Justo</b><span>Desenvolvedor Python Pleno · set/2025–atual</span></p><span class="tl__bar"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="sec contact" id="contato" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact__card card">
+      <div class="contact__txt">
+        <p class="eyebrow">Contato</p>
+        <h2 id="contact-h">Tem um processo que se repete?</h2>
+        <p class="head__p">Me conte como ele funciona hoje. O caminho mais rápido é o WhatsApp.</p>
+        <a class="btn btn--light btn--lg" href="https://wa.me/5541998380354" rel="noopener">Falar no WhatsApp · (41) 99838-0354 <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="contact__links">
+        <li><span>E-mail</span><a class="u" href="mailto:luiscarlosdutrajunior23@gmail.com">luiscarlosdutrajunior23@gmail.com</a></li>
+        <li><span>LinkedIn</span><a class="u" href="https://www.linkedin.com/in/luis-carlos-dutra-junior-58a1a51b6/" rel="noopener">/in/luis-carlos-dutra-junior</a></li>
+        <li><span>GitHub</span><a class="u" href="https://github.com/dutradev28" rel="noopener">/dutradev28</a></li>
+        <li><span>Currículo</span><a class="u" href="Curriculo_Luis_Carlos_Dutra_Junior.pdf" download>Baixar o PDF</a></li>
+      </ul>
+    </div>
+    <footer class="foot"><span>Luis Carlos Dutra Junior · Curitiba (PR)</span><span>© 2026</span></footer>
+  </div>
+</section>
+
+</main>
+<script src="assets/app.js" defer></script>
 <script type="module" src="assets/chat.js"></script>
 </body>
 </html>

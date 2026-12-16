@@ -26,3 +26,17 @@ test("título com HTML também é escapado", () => {
 test("citação de chave do prototype é removida", () => {
   assert.equal(renderAnswer("x [constructor]", titles), "x");
 });
+
+import { renderWithChips } from "../assets/chat-render.js";
+
+test("renderWithChips junta citações em chips no fim, sem repetir", () => {
+  const t = { "case-ecac": "e-CAC", perfil: "Perfil" };
+  assert.equal(
+    renderWithChips("Faz RPA [case-ecac]. Também [perfil] e de novo [case-ecac] e [nada].\nFim", t),
+    'Faz RPA. Também e de novo e.<br>Fim<span class="cites"><a class="cite" href="#case-ecac">e-CAC</a><a class="cite" href="#perfil">Perfil</a></span>'
+  );
+});
+
+test("renderWithChips escapa HTML e funciona sem citações", () => {
+  assert.equal(renderWithChips("<b>oi</b>", {}), "&lt;b&gt;oi&lt;/b&gt;");
+});
