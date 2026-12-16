@@ -29,8 +29,8 @@
     },
     {
       "id": "case-goldflow",
-      "titulo": "GoldFlow e RPAs da OpenCON",
-      "texto": "GoldFlow (fundador e desenvolvedor, set/2026–atual, piloto com um escritório contábil): SaaS fiscal para pequenas empresas e contadores com emissão de NF-e, NFC-e (PDV) e NFS-e, notas recebidas, estoque com custo médio, IBS/CBS e integração com a Hotmart. FastAPI, PostgreSQL (SQLAlchemy async), Celery, Redis, Nuxt 4, Vue 3 e TypeScript; mais de 3.300 testes automatizados e CI/CD com GitHub Actions. Na OpenCON: RPA de emissão de NFS-e para MEI acionada pelo app web e mobile OpenMEI (FastAPI, Celery, Redis, AWS S3, status por webhook) e automação de emissão e acompanhamento de guias DAS por CNPJ e competência, incluindo status de pagamento."
+      "titulo": "GoldFlow: SaaS fiscal",
+      "texto": "GoldFlow (fundador e desenvolvedor, set/2026–atual, piloto com um escritório contábil): SaaS fiscal para pequenas empresas e contadores com emissão de NF-e, NFC-e (PDV) e NFS-e, notas recebidas, estoque com custo médio, IBS/CBS e integração com a Hotmart. FastAPI, PostgreSQL (SQLAlchemy async), Celery, Redis, Nuxt 4, Vue 3 e TypeScript; mais de 3.300 testes automatizados e CI/CD com GitHub Actions."
     },
     {
       "id": "exp-tributo-justo",
@@ -45,7 +45,7 @@
     {
       "id": "exp-opencon-dev",
       "titulo": "OpenCON — Desenvolvedor Python (nov/2024–abr/2025)",
-      "texto": "RPAs de NFS-e para MEI e de guias DAS; integração de documentos fiscais ao OneDrive Business via Microsoft Graph, com OCR e envio à API OpenCON e ao AWS S3."
+      "texto": "RPA de emissão de NFS-e para MEI acionada pelo app web e mobile OpenMEI (FastAPI, Celery, Redis, AWS S3, status por webhook); automação de emissão e acompanhamento de guias DAS por CNPJ e competência, incluindo status de pagamento; integração de documentos fiscais ao OneDrive Business via Microsoft Graph, com OCR e envio à API OpenCON e ao AWS S3."
     },
     {
       "id": "exp-tahto-analista",
