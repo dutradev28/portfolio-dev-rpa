@@ -18,7 +18,7 @@ ${secoes}`;
 
 export function sanitizeCitations(text, ids) {
   return text
-    .replace(/\s*\[([a-z0-9-]+)\]/g, (m, id) => (ids.has(id) ? m : ""))
+    .replace(/\s*\[([\w-]+)\]/g, (m, id) => (ids.has(id) ? m : ""))
     .replace(/[ \t]{2,}/g, " ")
     .trim();
 }
@@ -49,13 +49,13 @@ export async function callGemini(message, env) {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: message }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 500 },
+      generationConfig: { temperature: 0.2, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } },
     }),
     signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) throw new Error(`gemini ${res.status}`);
   const data = await res.json();
-  const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ?? "";
+  const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
   if (!text) throw new Error("gemini vazio");
   return text;
 }
@@ -65,16 +65,17 @@ export async function handle(request, env, callModel = callGemini) {
   const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim());
   if (!allowed.includes(origin)) return json(403, { error: "origem não permitida" });
 
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...corsHeaders(origin), "Access-Control-Max-Age": "86400" } });
   if (request.method !== "POST" || new URL(request.url).pathname !== "/chat") {
     return json(404, { error: "não encontrado" }, origin);
   }
 
   const ip = request.headers.get("CF-Connecting-IP") || "anon";
-  if (env.RATE_LIMITER) {
-    const { success } = await env.RATE_LIMITER.limit({ key: ip });
-    if (!success) return json(429, { error: "muitas perguntas, tente em 1 minuto" }, origin);
-  }
+  const msg429 = "muitas perguntas, tente em 1 minuto";
+  if (!(await env.RATE_LIMITER.limit({ key: ip })).success) return json(429, { error: msg429 }, origin);
+  if (!(await env.GLOBAL_LIMITER.limit({ key: "all" })).success) return json(429, { error: msg429 }, origin);
+
+  if (Number(request.headers.get("Content-Length")) > 4096) return json(413, { error: "requisição grande demais" }, origin);
 
   let message;
   try {
