@@ -34,7 +34,7 @@ Sucesso = recrutador entende em 10 s quem ele é e vê prova concreta (números,
 Removido: idade, título "Desenvolvedor RPA", logos de tecnologias fora do dia a dia, PDF antigo.
 
 ### Fonte única de conteúdo
-`curriculo.json` na raiz: cada item tem `id` estável (`exp:tributo-justo`, `case-ecac`, `skill:rpa`…) igual ao `id` do elemento HTML. A página é escrita à mão em HTML (fiel ao JSON); o Worker usa o JSON como contexto. Quando o currículo mudar, os dois são atualizados juntos.
+`curriculo.json` na raiz: cada item tem `id` estável (`exp-tributo-justo`, `case-ecac`, `skill-rpa`… (só [a-z0-9-])) igual ao `id` do elemento HTML. A página é escrita à mão em HTML (fiel ao JSON); o Worker usa o JSON como contexto. Quando o currículo mudar, os dois são atualizados juntos.
 
 ## 2. Chat "Pergunte sobre mim"
 **Front (`assets/chat.js`)**
