@@ -1,0 +1,14 @@
+name = "portfolio-chat"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://dutradev28.github.io"
+GEMINI_MODEL = "gemini-2.5-flash"
+
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
